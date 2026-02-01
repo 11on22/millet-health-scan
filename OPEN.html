@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Diagnostic & Checkout</title>
+    <style>
+        :root { --main-green: #00ff00; --bg-dark: #0d0d0d; --card-bg: #1a1a1a; }
+        body { background-color: var(--bg-dark); color: var(--main-green); font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; overflow-x: hidden; }
+        
+        /* Terminal Styling */
+        #terminal { width: 90%; max-width: 600px; background: var(--card-bg); padding: 25px; border-radius: 8px; border: 1px solid #333; box-shadow: 0 0 20px rgba(0, 255, 0, 0.1); }
+        .command { color: #87ceeb; }
+        .hidden { display: none; }
+        input { background: transparent; border: none; color: #fff; font-family: inherit; font-size: 1em; outline: none; width: 100%; border-bottom: 1px solid #333; margin-top: 10px; }
+        
+        /* Checkout Card Styling */
+        #checkout-container { width: 100%; border: 1px solid #333; border-radius: 8px; overflow: hidden; background: #111; }
+        .header { background: #222; padding: 10px; text-align: center; font-size: 0.8em; border-bottom: 1px solid #333; }
+        .product-img { width: 100%; max-height: 250px; object-fit: cover; border-bottom: 1px solid #333; }
+        .details { padding: 20px; }
+        .brand-title { color: #fff; font-size: 1.5em; margin: 0; }
+        
+        /* Buttons */
+        button { background: var(--main-green); color: #000; border: none; padding: 12px 20px; cursor: pointer; font-family: inherit; font-weight: bold; margin-top: 15px; width: 100%; text-transform: uppercase; }
+        button:hover { background: #fff; }
+    </style>
+</head>
+<body>
+
+<div id="terminal">
+    <div id="step1">
+        <div class="system-text"><span class="command">we love to hear you</span> </div>
+        <p>Question 1: What is your primary health goal?(weight loss, energy, muscle gain)</p>
+        <input type="text" id="ans1" placeholder="Type and press Enter..." onkeypress="handleEnter(event, 2)">
+    </div>
+
+    <div id="step2" class="hidden">
+        <p>Question 2: How often do you skip breakfast due to a busy schedule?</p>
+        <input type="text" id="ans2" placeholder="Type and press Enter..." onkeypress="handleEnter(event, 'final')">
+    </div>
+
+    <div id="loading" class="hidden">
+        <div class="system-text">Analyzing user profile...</div>
+        <div id="progress">[##########----------] 50%</div>
+    </div>
+
+    <div id="result" class="hidden">
+        <div class="system-text"><span class="command">hooray!!!</span> Match Found.</div>
+        <p>We know we should eat better. But we also want it to be easy. MILTO , made with a range of Millets, Pulses, Dry fruits and Seeds for nutritional boost.</p>
+        <p1>NO ADDED SUGAR</p1>
+        <button onclick="showCheckout()">View Product</button>
+    </div>
+
+    <div id="checkout-section" class="hidden">
+        <div id="checkout-container">
+            <div class="header">FOR HAPPY AND HEALTHY LIFE</div>
+            
+            
+            <div class="details">
+                <h2 class="brand-title">MILTO</h2>
+                <p style="color: #888;">Custom selection for the user who loves <span id="ref1" style="color:var(--main-green);"></span>.</p>
+                <div style="border-top: 1px dashed #444; margin: 10px 0; padding-top: 10px;">
+                    <span>Price: 500.00rs</span>
+                </div>
+                <button onclick="processPayment()">Purchase</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Logic to move between questions
+    function handleEnter(event, nextStep) {
+        if (event.key === 'Enter') {
+            if (nextStep === 'final') {
+                showLoading();
+            } else {
+                document.getElementById('step' + (nextStep - 1)).classList.add('hidden');
+                document.getElementById('step' + nextStep).classList.remove('hidden');
+                document.getElementById('ans' + nextStep).focus();
+            }
+        }
+    }
+
+    // Fake loading bar
+    function showLoading() {
+        document.getElementById('step2').classList.add('hidden');
+        document.getElementById('loading').classList.remove('hidden');
+        let i = 0;
+        const interval = setInterval(() => {
+            i += 10;
+            document.getElementById('progress').innerText = `[${'#'.repeat(i/5)}${'-'.repeat(20-i/5)}] ${i}%`;
+            if (i >= 100) {
+                clearInterval(interval);
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('result').classList.remove('hidden');
+            }
+        }, 150);
+    }
+
+    // Switch to Checkout Section
+    function showCheckout() {
+        document.getElementById('result').classList.add('hidden');
+        document.getElementById('checkout-section').classList.remove('hidden');
+        // Carry over the first answer for personalization
+        document.getElementById('ref1').innerText = document.getElementById('ans1').value;
+    }
+
+    // Final WhatsApp Action
+    function processPayment() {
+        const myNumber = "918500776366"; // <--- CHANGE TO YOUR WHATSAPP NUMBER
+        const whatsappLink = "https://wa.me/" + myNumber;
+        window.location.href = whatsappLink;
+    }
+</script>
+
+</body>
+</html>
